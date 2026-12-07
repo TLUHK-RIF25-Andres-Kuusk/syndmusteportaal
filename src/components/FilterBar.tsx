@@ -1,3 +1,4 @@
+import styles from "./FilterBar.module.css";
 
 type FilterBarProps = {
   search: string;
@@ -21,8 +22,9 @@ export const FilterBar = ({
   onOnlyFutureChange,
 }: FilterBarProps) => {
   return (
-    <div className="filter-bar">
+    <div className={styles.filterBar}>
       <input
+        className={styles.search}
         type="search"
         value={search}
         onChange={(e) => onSearchChange(e.target.value)}
@@ -30,7 +32,7 @@ export const FilterBar = ({
         aria-label="Otsi sündmust"
       />
 
-      <label>
+      <label className={styles.checkbox}>
         <input
           type="checkbox"
           checked={onlyFuture}
@@ -41,30 +43,32 @@ export const FilterBar = ({
         Ainult tulevased
       </label>
 
-      <button
-        type="button"
-        className={
-          selectedTags.length === 0 ? "is-selected" : ""
-        }
-        aria-pressed={selectedTags.length === 0}
-        onClick={onClearTags}
-      >
-        Kõik
-      </button>
-
-      {tags.map((tag) => (
+      <div className={styles.tags}>
         <button
           type="button"
-          key={tag}
-          className={
-            selectedTags.includes(tag) ? "is-selected" : ""
-          }
-          aria-pressed={selectedTags.includes(tag)}
-          onClick={() => onTagToggle(tag)}
+          className={`${styles.button} ${
+            selectedTags.length === 0 ? styles.selected : ""
+          }`}
+          aria-pressed={selectedTags.length === 0}
+          onClick={onClearTags}
         >
-          {tag}
+          Kõik
         </button>
-      ))}
+
+        {tags.map((tag) => (
+          <button
+            type="button"
+            key={tag}
+            className={`${styles.button} ${
+              selectedTags.includes(tag) ? styles.selected : ""
+            }`}
+            aria-pressed={selectedTags.includes(tag)}
+            onClick={() => onTagToggle(tag)}
+          >
+            {tag}
+          </button>
+        ))}
+      </div>
     </div>
   );
 };
