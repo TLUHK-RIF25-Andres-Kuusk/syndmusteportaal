@@ -1,6 +1,6 @@
-
 import type { EventItem } from "../types/event";
 import { Link } from "react-router";
+import styles from "./EventCard.module.css";
 
 type EventCardProps = {
   event: EventItem;
@@ -12,11 +12,12 @@ export const EventCard = ({ event, now }: EventCardProps) => {
   const isPast = new Date(event.startsAt).getTime() < now;
 
   return (
-    <article className={`event-card ${isPast ? "is-past" : ""}`}>
-
+    <article
+      className={`${styles.card} ${isPast ? styles.past : ""}`}
+    >
       {event.imageUrl && (
         <img
-          className="event-card__image"
+          className={styles.image}
           src={event.imageUrl}
           alt={`Filmi „${event.title}” illustratsioon`}
           loading="lazy"
@@ -24,12 +25,14 @@ export const EventCard = ({ event, now }: EventCardProps) => {
       )}
 
       <h3>
-  <Link to={`/sundmused/${event.id}`}>
-    {event.title}
-  </Link>
-</h3>
+        <Link to={`/sundmused/${event.id}`}>
+          {event.title}
+        </Link>
+      </h3>
 
-      {isPast && <span className="past-label">Möödunud</span>}
+      {isPast && (
+        <span className={styles.pastLabel}>Möödunud</span>
+      )}
 
       <p>{event.description}</p>
 
@@ -37,14 +40,14 @@ export const EventCard = ({ event, now }: EventCardProps) => {
         <strong>Aeg:</strong> {eventTime}
       </p>
 
-      <p className="location">
+      <p className={styles.location}>
         <strong>Koht: </strong>
         {event.location}
       </p>
 
-      <div className="tags">
+      <div className={styles.tags}>
         {event.tags.map((tag) => (
-          <span key={tag} className="tag">
+          <span key={tag} className={styles.tag}>
             {tag.charAt(0).toUpperCase() + tag.slice(1)}
           </span>
         ))}

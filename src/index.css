@@ -52,60 +52,8 @@ body {
   gap: 1.5rem;
 }
 
-.event-card {
-  padding: 20px;
 
-  background: var(--card);
-  color: var(--fg);
 
-  border: 2px solid var(--border);
-  border-radius: 2px;
-
-  box-shadow: 5px 5px 0 var(--accent2);
-}
-
-.event-card h3 {
-  margin: 0.25rem 0 0.5rem;
-
-  color: var(--accent);
-  font-size: 1.4rem;
-  text-transform: uppercase;
-}
-
-.event-card time {
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.location {
-  margin: 0 0 0.5rem;
-  font-size: 0.9rem;
-  opacity: 0.8;
-}
-
-/* TAGID */
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-
-  margin-top: 1rem;
-}
-
-.tag {
-  padding: 0.2rem 0.5rem;
-
-  border: 1px solid var(--accent);
-  color: var(--accent);
-
-  font-size: 0.8rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
 
 /* TEEMA NUPP */
 
@@ -134,45 +82,7 @@ body {
   opacity: 0.9;
 }
 
-.is-past {
-  opacity: 0.6;
-  filter: grayscale(0.4);
-}
-
-.past-label {
-  display: inline-block;
-  margin-bottom: 0.75rem;
-  padding: 0.2rem 0.5rem;
-  border: 2px solid currentColor;
-  box-shadow: 2px 2px 0 currentColor;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
 
 
 /*  PILDID */
 
-.event-card__image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 2px;
-  margin-bottom: 1rem;
-  border: 1px solid var(--border);
-}
-
-
-/* NAVIGEERIMINE */
-
-
-
-.event-card h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.event-card h3 a:hover {
-  text-decoration: underline;
-}
